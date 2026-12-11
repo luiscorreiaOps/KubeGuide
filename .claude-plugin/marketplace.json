@@ -1,0 +1,23 @@
+{
+  "name": "kubeguide",
+  "description": "KubeGuide: a Kubernetes assistant for Claude. Diagnose and understand your cluster in plain language, read-only by default.",
+  "owner": {
+    "name": "luiscorreiaOps",
+    "url": "https://github.com/luiscorreiaOps"
+  },
+  "plugins": [
+    {
+      "name": "kubeguide",
+      "source": "./",
+      "description": "Diagnose and understand your Kubernetes cluster in plain language. Read-only by default, with guardrails for production.",
+      "version": "0.1.0",
+      "keywords": [
+        "kubernetes",
+        "k8s",
+        "mcp",
+        "devops",
+        "troubleshooting"
+      ]
+    }
+  ]
+}

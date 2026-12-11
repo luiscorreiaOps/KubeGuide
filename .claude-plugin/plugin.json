@@ -1,0 +1,21 @@
+{
+  "name": "kubeguide",
+  "description": "A Kubernetes assistant for Claude Code that simplifies cluster diagnostics, troubleshooting and operational insights through natural language, with built-in security guardrails and read-only access by default.",
+  "version": "0.1.0",
+  "author": {
+    "name": "luiscorreiaOps",
+    "url": "https://github.com/luiscorreiaOps"
+  },
+  "homepage": "https://github.com/luiscorreiaOps/KubeGuide",
+  "repository": "https://github.com/luiscorreiaOps/KubeGuide",
+  "license": "MIT",
+  "keywords": [
+    "kubernetes",
+    "k8s",
+    "mcp",
+    "devops",
+    "troubleshooting",
+    "sre"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}
