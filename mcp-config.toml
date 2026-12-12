@@ -1,0 +1,8 @@
+# KubeGuide connector settings: read-only, with Kubernetes Secrets denied server-side.
+read_only = true
+toolsets = ["core", "config"]
+
+[[denied_resources]]
+group = ""
+version = "v1"
+kind = "Secret"

@@ -5,7 +5,9 @@
       "args": [
         "-y",
         "kubernetes-mcp-server@0.2.0",
-        "--read-only"
+        "--read-only",
+        "--config",
+        "${CLAUDE_PLUGIN_ROOT}/mcp-config.toml"
       ]
     }
   }
