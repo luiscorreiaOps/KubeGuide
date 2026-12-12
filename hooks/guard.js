@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // KubeGuide guardrail (second layer of defence).
-// The MCP server already runs with --read-only. This hook additionally:
+// The MCP server runs with --read-only and read_only/denied_resources in mcp-config.toml. This hook additionally:
 //   1. blocks any tool that changes the cluster (create, update, delete, exec, helm install...);
 //   2. blocks reading Kubernetes Secrets, so credentials never reach the conversation.
 // Exit code 2 blocks the tool call and shows the message on stderr to Claude.
@@ -16,7 +16,7 @@ process.stdin.on("end", () => {
   try {
     event = JSON.parse(raw);
   } catch {
-    process.exit(0); // not our payload; the server's --read-only flag still applies
+    process.exit(0); // not our payload; server-side safeguards still apply
   }
 
   const tool = String(event.tool_name || "");
