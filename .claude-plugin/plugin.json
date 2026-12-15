@@ -17,5 +17,8 @@
     "troubleshooting",
     "sre"
   ],
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/luiscorreiaOps/KubeGuide#readme",
+  "supportUrl": "https://github.com/luiscorreiaOps/KubeGuide/issues",
+  "privacyPolicyUrl": "https://github.com/luiscorreiaOps/KubeGuide#privacy-policy"
 }
