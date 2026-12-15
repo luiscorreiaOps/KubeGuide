@@ -56,6 +56,18 @@ For real protection, also use a dedicated Kubernetes identity with minimal RBAC 
 
 Nothing is sent to the plugin author or any third party.
 
+## Privacy Policy
+
+KubeGuide has no server and no telemetry. The plugin author does not receive any data.
+
+- **Data collection:** KubeGuide itself collects nothing. It reads your local kubeconfig and uses it to query the Kubernetes API server you already have access to.
+- **Usage and storage:** results of those read-only queries (for example pod names, events and logs) are returned to Claude as part of your conversation and are handled under your Claude plan's terms and Anthropic's privacy policy. KubeGuide stores nothing on disk. Kubernetes Secrets are denied by the connector configuration and blocked by the hook.
+- **Third-party sharing:** KubeGuide sends data to no third party. The only network access it adds is downloading the pinned connector package from the npm registry.
+- **Retention:** KubeGuide keeps no data. Conversation retention is governed by your Claude settings.
+- **Contact:** open an issue at https://github.com/luiscorreiaOps/KubeGuide/issues.
+
+Logs and events can contain sensitive information. Review what you ask Claude to read, especially on production clusters.
+
 ## What is inside
 
 ```

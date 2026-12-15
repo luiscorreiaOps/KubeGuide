@@ -46,6 +46,18 @@ Nesta versão o KubeGuide é **somente leitura**:
 
 Para proteção real, use também uma identidade dedicada no Kubernetes com RBAC mínimo (por exemplo, a ClusterRole `view`). Os guardrails do lado do cliente ajudam, mas o RBAC do cluster é a autoridade final.
 
+## Política de Privacidade
+
+O KubeGuide não tem servidor nem telemetria. O autor do plugin não recebe nenhum dado.
+
+- **Coleta:** o KubeGuide não coleta nada. Ele lê o seu kubeconfig local e consulta o servidor de API do Kubernetes ao qual você já tem acesso.
+- **Uso e armazenamento:** os resultados das consultas (por exemplo nomes de pods, eventos e logs) são enviados ao Claude como parte da conversa e seguem os termos do seu plano e a política de privacidade da Anthropic. O KubeGuide não grava nada em disco. Secrets do Kubernetes são negados pela configuração do conector e bloqueados pelo hook.
+- **Compartilhamento:** nenhum dado é enviado a terceiros. O único acesso de rede adicionado é o download do pacote do conector, em versão fixa, no registro npm.
+- **Retenção:** o KubeGuide não guarda dados. A retenção da conversa segue as suas configurações do Claude.
+- **Contato:** abra uma issue em https://github.com/luiscorreiaOps/KubeGuide/issues.
+
+Logs e eventos podem conter informações sensíveis. Revise o que você pede ao Claude para ler, principalmente em clusters de produção.
+
 ## Roadmap
 
 - Modo de escrita opcional para namespaces fora de produção
