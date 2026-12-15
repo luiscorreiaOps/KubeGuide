@@ -40,7 +40,7 @@ O KubeGuide usa o kubeconfig e o contexto atual que você já tem. Ele não arma
 
 Nesta versão o KubeGuide é **somente leitura**:
 
-1. O conector é iniciado com `--read-only` e carrega o `mcp-config.toml` (com `read_only = true`), que expõe somente ferramentas de leitura e nega no servidor o acesso a recursos `v1/Secret`.
+1. O conector é iniciado com `--config mcp-config.toml`, que define `read_only = true` e nega no servidor o acesso a recursos `v1/Secret`.
 2. Um hook (`hooks/guard.js`) bloqueia qualquer chamada que pareça uma alteração e bloqueia a leitura de Secrets.
 3. As skills instruem o Claude a sempre informar qual cluster e namespace está inspecionando e a destacar produção.
 

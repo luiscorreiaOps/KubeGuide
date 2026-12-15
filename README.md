@@ -42,7 +42,7 @@ KubeGuide uses the kubeconfig and current context you already have. It does not 
 
 KubeGuide is **read-only** in this version:
 
-1. The connector ([kubernetes-mcp-server](https://github.com/containers/kubernetes-mcp-server)) is started with `--read-only` and loads `mcp-config.toml`, which exposes read-only tools and denies access to Kubernetes Secrets on the server side.
+1. The connector ([kubernetes-mcp-server](https://github.com/containers/kubernetes-mcp-server)) is started with `--config mcp-config.toml`, which sets `read_only = true` and denies access to Kubernetes Secrets on the server side.
 2. A hook (`hooks/guard.js`) blocks any tool call that looks like a change, and blocks reading Kubernetes Secrets.
 3. Skills tell Claude to always state which cluster and namespace it is inspecting, and to flag production.
 
@@ -50,7 +50,7 @@ For real protection, also use a dedicated Kubernetes identity with minimal RBAC 
 
 ## What it runs and connects to
 
-- `npx kubernetes-mcp-server@0.2.0 --read-only --config ${CLAUDE_PLUGIN_ROOT}/mcp-config.toml`: downloads this pinned package from the npm registry and runs it locally with read-only tools and Secret access denied by its configuration. It talks only to the Kubernetes API server in your kubeconfig.
+- `npx kubernetes-mcp-server@0.2.0 --config ${CLAUDE_PLUGIN_ROOT}/mcp-config.toml`: downloads this pinned package from the npm registry and runs it locally with read-only tools and Secret access denied by its configuration. It talks only to the Kubernetes API server in your kubeconfig.
 - `node hooks/guard.js`: a local script that reads the tool call from stdin and allows or blocks it. It makes no network calls and sends no data anywhere.
 - The skills and the `/k8s-setup` command are plain instructions for Claude. They may run `node --version` and check that `~/.kube/config` exists.
 

@@ -12,7 +12,7 @@ Run these checks in order. Stop at the first failure, explain it simply, and giv
    - Google GKE: `gcloud container clusters get-credentials <cluster> --region <region>`
    - Azure AKS: `az aks get-credentials --resource-group <group> --name <cluster>`
    - Otherwise: ask their platform team for a kubeconfig file.
-3. **Connection** - using the `kubernetes` MCP tools, list the available contexts, then list the namespaces of the current context. If it times out, mention VPN or bastion access as the likely cause.
+3. **Connection** - using the `kubernetes` MCP tools, call `configuration_view` (with `minified: false` to see every context) to find the current context, then call `namespaces_list` to confirm the cluster responds. If it times out, mention VPN or bastion access as the likely cause.
 4. **Where am I** - report clearly: current context (cluster), default namespace, and the number of nodes if available.
 5. **Production warning** - if the context or cluster name contains `prod`, `production` or `prd`, say so in a highlighted line and remind the user that KubeGuide is read-only: it can look and explain, but cannot change anything.
 
